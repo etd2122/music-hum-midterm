@@ -209,7 +209,7 @@ details>.body,details>div{animation:polish-open 200ms var(--ease-out)}
     <h4>Overview</h4>
     <a href="#format">Exam format</a>
     <h4>Part I · Listening</h4>
-    <a href="#listening">Listening IDs (20)</a>
+    <a href="#listening">Listening IDs (18)</a>
     <a href="final-listening.html"><b><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg> 30-sec practice test</b></a>
     <a href="#terms">Underlined terms</a>
     <h4>Part II · Readings</h4>
@@ -226,7 +226,7 @@ details>.body,details>div{animation:polish-open 200ms var(--ease-out)}
 </nav>
 <main>
 <h1>Music Humanities — Final Exam Study Guide</h1>
-<p class="lede">The 20 listening IDs, the 10 reading IDs, and a game plan for the music-text essay, plus two practice tests.</p>
+<p class="lede">The 18 listening IDs, the 10 reading IDs, and a game plan for the music-text essay, plus two practice tests.</p>
 <div class="row">
   <a class="btn primary" href="final-listening.html"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg> Listening practice test</a>
   <a class="btn" href="final-readings.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M14 6l4 4"/></svg> Reading ID practice test</a>
@@ -235,7 +235,7 @@ details>.body,details>div{animation:polish-open 200ms var(--ease-out)}
 
 <h2 id="format">Exam format</h2>
 <div class="format">
-  <div class="panel"><h3>Part I · Composers &amp; Titles</h3><p>Identify composer and title from the playlist recordings. You <b>may or may not</b> get a follow-up question, drawn from the <b>underlined terms on the slides</b>. Chávez: only the first 4:30 of the track.</p></div>
+  <div class="panel"><h3>Part I · Composers &amp; Titles</h3><p>Identify composer and title from the playlist recordings. You <b>may or may not</b> get a follow-up question, drawn from the <b>underlined terms on the slides</b>.</p></div>
   <div class="panel"><h3>Part II · Reading ID</h3><p>Identify short excerpts by the <b>source titles listed</b>. Unlike the midterm, <b>no context explanation</b>.</p></div>
   <div class="panel"><h3>Part III · Music-Text Analysis</h3><p>An unfamiliar song + its text, played 4 times. Write an essay on how the composer brings the text to musical life, using musical elements as evidence.</p></div>
 </div>
@@ -295,13 +295,14 @@ const PIECES = [
   hear:["Short, gentle song for voice and piano","Piano opens with a hazy, unresolved figure and keeps circling","Sweet, wistful melody; soft dynamics","Ends hanging, unresolved: no final cadence"],
   facts:["Opens the 1840 song cycle <i>Dichterliebe</i> (“A Poet’s Love”); poetry by Heinrich Heine","Text: in May, as the buds burst and birds sang, love arose and I confessed my “yearning and longing”","Song cycle (Liederkreis): a collection of poems set to music that tell a story or share a theme","Schumann (1810–1856): best known for piano music and Lieder"],
   q:"How does the harmony reflect “yearning and longing”?", qa:"The piano never settles firmly in its key and the song ends <b>unresolved</b> (on a dissonant chord), so the music itself “longs.” Genre: <b>Lied</b>, from a song cycle."},
- {id:"clara", era:"Romantic", name:"Clara Schumann, Piano Concerto", date:"1835 (Op. 7 in A minor)", rx:/clara.*concert|concert.*clara|wieck.*concert|concerto in a minor,? op\.? ?7/i,
-  who:["clara","clara schumann","clara wieck","wieck"], what:["piano concerto","concerto"],
-  tex:"Homophony (soloist + orchestra)", genre:"Piano concerto",
+ {id:"clara", era:"Romantic", name:"Clara Schumann, Scherzo in C minor", date:"1841 (Scherzo No. 2)", rx:/(clara|wieck|schumann).*scherzo|scherzo.*(c minor|c-moll|op\.? ?14|no\.? ?2)/i,
+  who:["clara","clara schumann","clara wieck","wieck"], what:["scherzo","scherzo in c minor"],
+  tex:"Homophony", genre:"Piano miniature (scherzo)",
   ul:[["Salons","18th/19th-century domestic gatherings for intellectual and artistic exchange; a key avenue for women’s creativity where their public life was limited (from the Clara & Fanny lecture)"]],
-  hear:["Solo piano with orchestra","Brilliant, virtuosic piano writing: fast runs, big chords","Dramatic, Romantic mood with lyrical moments","The piano often leads, the orchestra supports"],
-  facts:["Clara Wieck Schumann (1819–1896): German pianist virtuosa, teacher, editor and composer; child prodigy","“Priestess of the Piano”; pioneered performing from memory","Married Robert Schumann in 1840: marriage and creative partnership","Critics praised her work but framed it through gender (“male earnestness… feminine feeling”)"],
-  q:"What genre is this, and what role does the soloist play?", qa:"<b>Piano concerto</b>: a virtuoso soloist set against an orchestra. Clara was one of Europe’s most celebrated pianists."},
+  hear:["Solo piano","Stormy, fast, virtuosic A section in C minor","A contrasting lyrical, gentler B section","The opening material returns (ABA form)"],
+  facts:["Piano miniature, a Romantic genre, in ABA form: virtuosic A, lyrical B","Clara Wieck Schumann (1819–1896): pianist virtuosa, teacher, editor, composer; “Priestess of the Piano”; pioneered performing from memory","Married Robert Schumann in 1840","1845 review praised its “tender poetic aura” but framed her as a woman composer (“replication more apparent than individualism”)"],
+  q:"What is the form, and how do the sections contrast?", qa:"<b>ABA</b>: a virtuosic, driving A section, a lyrical B section, then A returns. A Romantic piano miniature.",
+  links:[["Scherzo No. 2 in C minor (slides)","c7f9SoDuHjY"]]},
  {id:"hensel", era:"Romantic", name:"Fanny Hensel, Schwanenlied (Swansong)", date:"1846", rx:/schwanenlied|swan.?song|hensel/i,
   who:["hensel","fanny","fanny hensel","mendelssohn"], what:["schwanenlied","swansong","swan song"],
   tex:"Homophony (voice + piano)", genre:"Lied",
@@ -309,22 +310,6 @@ const PIECES = [
   hear:["Soprano + piano in a gently rocking, lilting rhythm","Lyrical, flowing melody","Bittersweet, melancholy tone","Short, song-like and intimate"],
   facts:["German Lied with poetry by Heinrich Heine","Part of her Op. 1, her first and only publication under her own name in her lifetime, published in 1846 without consulting her brother or family","Fanny Mendelssohn Hensel (1805–1847): pianist, composer, conductor and salonnière; sister of Felix Mendelssohn","Higher class than Clara, so less chance to perform publicly or publish; her father said music could be only “an ornament” for her"],
   q:"Where did Fanny Hensel’s music mostly live, and why?", qa:"In <b>salons</b>, private domestic gatherings, because her class and gender limited public performance and publication. Genre: <b>Lied</b>."},
- {id:"chopin", era:"Romantic", name:"Frédéric Chopin, Nocturne", date:"No. 1 in B-flat minor, 1832", rx:/chopin.*nocturne|nocturne.*chopin/i,
-  who:["chopin"], what:["nocturne"],
-  tex:"Homophony (melody + accompaniment)", genre:"Nocturne (piano miniature)",
-  ul:[["Nocturne","Piano miniature, often in ABA form; from French “of the night.” Lyrical, singing melodies over richly harmonized accompaniment (homophony); expressive, heightened by rubato"],["Rubato","Expressive alteration of rhythm or tempo"]],
-  hear:["Solo piano","A long, singing, ornamented melody in the right hand","Left hand plays flowing broken chords underneath","Flexible tempo (rubato); dreamy, melancholy night-music mood"],
-  facts:["Polish composer (1810–1849) of mostly piano miniatures; lived most of his life in Paris","Introverted, intimate, lyrical model of Romantic pianist (vs. Liszt’s public virtuosity)","Reading: George Sand’s “Glimpses of Chopin Composing, Playing Piano”"],
-  q:"Define rubato and nocturne.", qa:"<b>Nocturne</b>: lyrical piano miniature “of the night,” often ABA, melody + accompaniment. <b>Rubato</b>: expressive alteration of rhythm or tempo.",
-  links:[["Chopin (slide 2, clip 1)","SreMxXuXjA4"],["Chopin (slide 2, clip 2)","gfgVWyjHkCo"]]},
- {id:"liszt", era:"Romantic", name:"Franz Liszt, La Campanella (The Little Bell)", date:"1838", rx:/campanella/i,
-  who:["liszt"], what:["campanella","little bell"],
-  tex:"Homophony", genre:"Virtuoso piano piece (theme and variations)",
-  ul:[["Theme and variations","Form that lets the soloist show off in successive variations of the main melody (the theme)"]],
-  hear:["Solo piano, extremely virtuosic","High, repeated, ringing notes like a little bell","Huge leaps across the keyboard, very fast","The tune returns in ever more dazzling variations"],
-  facts:["Solo-piano arrangement of the finale of Paganini’s Violin Concerto No. 2","Paganini: violin virtuoso rumored to have sold his soul to the devil","Liszt (1811–1886), Hungarian virtuoso; Heine called the sensation “Lisztomania”","His superhuman technique redefined virtuosity and even the structure of modern pianos"],
-  q:"What is the form, and how does it serve the performer?", qa:"<b>Theme and variations</b>: the main melody returns in successive variations, each letting the soloist show off more <b>virtuosity</b>; the high repeated notes imitate a little bell.",
-  links:[["La Campanella (Alice Sara Ott)","0-czNkyPQDA"],["Paganini, Violin Concerto No. 2 (III)","ra-mRawdH3o"]]},
  {id:"debussy", era:"Modernism", name:"Claude Debussy, Des pas sur la neige (Footprints in the snow)", date:"1910 (Préludes, Book I)", rx:/pas sur la neige|pas sur le neige|footprints in the snow/i,
   who:["debussy"], what:["des pas","de pas","pas sur","neige","footprints","snow"],
   tex:"Homophony / sparse layers", genre:"Piano prelude",
@@ -347,22 +332,13 @@ const PIECES = [
   facts:["Ballet depicting a pagan fertility ritual in which a young girl dances herself to death as a sacrifice for the harvest","Choreography by Vaslav Nijinsky: angular, aggressive movements","Premiere caused a near-riot","Features: complex, relentless rhythm; constantly shifting meter; harmony both modern and modal"],
   q:"What is an ostinato, and how is rhythm used?", qa:"<b>Ostinato</b>: a short repeated phrase (“stubborn”). Rhythm is the driving force: relentless, with irregular accents and constantly shifting <b>meter</b>. Ballet for the <b>Ballet Russes</b>.",
   links:[["Prelude (slide 2)","lPLVT4jCMXs"],["Musical features (slide 4)","mn_GyzLffVc"],["Nijinsky choreography","C_7ndqgwxcM"]]},
- {id:"sensemaya", era:"Modernism", name:"Silvestre Revueltas, Sensemayá", date:"1938", rx:/sensemay/i,
-  who:["revueltas"], what:["sensemaya"],
-  tex:"Layered ostinatos building up", genre:"Tone poem",
-  ul:[["Tone poem","An instrumental piece of music illustrating/evoking a poem; the genre of Sensemayá"]],
-  hear:["Starts quiet with percussion and a low, creeping, snake-like melody (tuba, bass clarinet)","Hypnotic repeating ostinato in an irregular meter","Themes layer up into a loud, dissonant frenzy","Heavy percussion throughout"],
-  facts:["Inspired by Nicolás Guillén’s poem “Sensemayá” (1934): Afro-Cuban national poet of Cuba; evokes Palo religious rites (a chant to kill a snake)","Revueltas: Mexican composer, conductor, violinist; met Guillén through the leftist group LEAR","Latin American modernism: national identity, pre-colonial culture, politics"],
-  q:"What genre is this? Define it.", qa:"<b>Tone poem</b>: an instrumental piece illustrating a poem, here Guillén’s ritual chant, through a snake-like <b>melody</b>, <b>ostinato</b> and a huge <b>crescendo</b>.",
-  links:[["Sensemayá (slide 11; restart 5:30 for all layers)","lqxKbUmVXVo"],["Guillén’s poem (slide 9)","jAo35AhaMJ8"]]},
- {id:"chavez", era:"Modernism", name:"Carlos Chávez, Sinfonía india", date:"1936", rx:/sinfon(i|í)a india|indian symphony/i, cap:270,
-  who:["chavez"], what:["sinfonia india","india","indian symphony","sinfonia"],
-  tex:"Homophony / layered rhythms", genre:"Symphony (one movement)",
+ {id:"chavez", era:"Modernism", name:"Carlos Chávez, Prelude VIII", date:"from Ten Preludes for piano (1937)", rx:/chavez.*prelud|prelud.*chavez|chávez.*prelud|prelud.*chávez/i,
+  who:["chavez"], what:["prelude viii","prelude 8","prelude no 8","prelude"],
+  tex:"Thin, linear texture (independent lines)", genre:"Piano prelude",
   ul:[],
-  hear:["Orchestra with an expanded section of indigenous percussion","Bright, punchy melodies taken from indigenous songs","Constantly shifting, driving rhythms and meters","Energetic, sharp-edged sound"],
-  facts:["Indigenous instruments (contemporary or recreated) in the percussion section","Melodies drawn from ethnographic folklore studies throughout Mexico","Premiered on radio by the CBS Symphony, then the Boston Symphony; Mexican premiere later in 1936","Only the first 4:30 of the playlist track is tested","Reading: Chávez, “A Latin American Composer”"],
-  q:"What makes this a Latin American modernist work?", qa:"Indigenous <b>melodies</b> and <b>percussion</b> (<b>timbre</b>) with shifting <b>meters</b>: modernist language used to reclaim Mexican, pre-colonial culture.",
-  links:[["Sinfonía india (slide 7)","RYAo6DEnjbU"]]},
+  hear:["Solo piano","Spare, modern sound: modal melodies rather than lush Romantic harmony","Clear, angular lines, often in two voices","Rhythmic drive with irregular accents"],
+  facts:["Chávez (1899–1978): leading Mexican modernist composer and conductor","Latin American modernism: breaking old rules while defining a national identity rooted in pre-colonial culture","Reading: Chávez, “A Latin American Composer” (build on indigenous roots, not European models)","Not covered on the slides I have (they show Sinfonía india), so check this card against the recording"],
+  q:"What makes this sound modernist rather than Romantic?", qa:"No lush, tonal harmony or rubato: modal, angular <b>melody</b>, thin <b>texture</b> and rhythmic, irregular accents."},
  {id:"deepriver", era:"20th-c. US", name:"Harry T. Burleigh, Deep River", date:"arr. 1916", rx:/deep river/i,
   who:["burleigh"], what:["deep river"],
   tex:"Homophony (voice + piano)", genre:"Spiritual arranged as an art song",
@@ -387,6 +363,13 @@ const PIECES = [
   facts:["Swing vs. blues: 32 bars, AABA form (vs. 12 bars, AAB)","Possibly less freedom for improvisation than earlier jazz","Slides also show a 1966 version with Ella Fitzgerald"],
   q:"Define swing and scat.", qa:"<b>Swing</b>: danceable big-band jazz of the 1930s–40s in 32-bar AABA form. <b>Scat</b>: improvised nonsense-syllable singing.",
   links:[["Ellington & Anderson, 1931","jM3DNpnNv5k"],["Ellington & Fitzgerald, 1966","kxfMRhyzu3g"]]},
+ {id:"parker", era:"20th-c. US", name:"Charlie Parker, Ornithology", date:"1946", rx:/ornithology/i,
+  who:["parker","charlie parker","bird"], what:["ornithology"],
+  tex:"Homophony (lead line + rhythm section), with improvised solos", genre:"Bebop",
+  ul:[["Bebop","Jazz style of complex harmony and extreme virtuosity, pushing earlier jazz’s boundaries (from the Coltrane & Reich slides)"]],
+  hear:["Small combo: alto sax (and trumpet) out front with piano, bass, drums","Very fast tempo; dense, twisting, virtuosic lines","The tune (head) played together, then improvised solos over the chords","Busy drums with offbeat accents; not dance music"],
+  facts:["Parker (“Bird”), alto saxophonist and a founder of bebop in the 1940s","Ornithology borrows the chord changes of the standard “How High the Moon” with a new melody","Bebop = small groups, fast tempos, complex harmony, virtuosic improvisation (vs. big-band swing)","Coltrane later moved from bebop to free jazz"],
+  q:"What jazz style is this, and how is it different from swing?", qa:"<b>Bebop</b>: small combo, fast tempo, complex harmony and virtuosic <b>improvisation</b>, for listening, unlike danceable big-band <b>swing</b>."},
  {id:"strange", era:"20th-c. US", name:"Abel Meeropol / Billie Holiday, Strange Fruit", date:"1937 (song) · 1939 (recording)", rx:/strange fruit/i,
   who:["meeropol","holiday","billie","billie holiday"], what:["strange fruit"],
   tex:"Homophony (voice + small band/piano)", genre:"Protest song",
@@ -470,7 +453,7 @@ const DOCS = [
  {id:"chavez", name:"Chávez, A Latin American Composer", who:["chavez"], what:["latin american composer","latin american"],
   keys:["indigenous cultures","stop imitating Europe","national → universal","Mexico’s ancient music","opportunities & challenges"],
   ctx:"Carlos Chávez on what it means to compose in Latin America and the role of indigenous musical traditions.",
-  remember:"<b>Build on indigenous roots, not Europe</b>. Pair with Sinfonía india.",
+  remember:"<b>Build on indigenous roots, not Europe</b>. Pair with Prelude VIII.",
   hint:"A Mexican composer-conductor on national music.",
   passages:["We must stop imitating Europe. The Latin American composer has to find his voice in the music of his own land and its indigenous roots.",
    "The music of Mexico’s ancient peoples is not a museum curiosity. It is a living foundation on which a new art can be built.",
