@@ -119,7 +119,7 @@ details>.body,details>div{animation:polish-open 200ms var(--ease-out)}
 
 <div class="panel" id="startPanel">
   <div class="row"><button class="btn primary" id="startBtn">Start practice test</button></div>
-  <div class="opt"><input type="checkbox" id="optDouble"><label for="optDouble">Long version: 22 questions (two passages per reading)</label></div>
+  <div class="opt"><input type="checkbox" id="optDouble"><label for="optDouble">Long version: 20 questions (two passages per reading)</label></div>
   <p class="status">Passages are paraphrased in the style of each reading (not exact quotes), so focus on the ideas and voice. They change each time you retake it.</p>
 </div>
 
@@ -130,7 +130,7 @@ details>.body,details>div{animation:polish-open 200ms var(--ease-out)}
   <button class="btn hintbtn" id="hintBtn" type="button">Show a hint</button>
   <p class="status" id="hint"></p>
   <label class="f" for="guess">Source title</label>
-  <input id="guess" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Cage, Credo" style="width:100%;font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:9px;background:var(--surface);color:var(--ink)">
+  <input id="guess" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Oliveros, What Is Deep Listening" style="width:100%;font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:9px;background:var(--surface);color:var(--ink)">
   <div id="ctxWrap" class="hidden"></div>
   <div class="row" style="margin-top:14px"><button class="btn primary" id="checkBtn">Check answer</button></div>
   <div class="result" id="result"></div>
@@ -146,72 +146,86 @@ details>.body,details>div{animation:polish-open 200ms var(--ease-out)}
 
 <script>
 const DOCS = [
- {id:"sand", name:"Glimpses of Chopin Composing, Playing Piano (George Sand)", who:["chopin","sand","george sand"], what:["glimpses","composing"],
-  passages:["His ideas came suddenly and whole, at the piano or on a walk, and he rushed to the keyboard to hear them. Then began the most heartbreaking labor I have ever witnessed: weeks spent on a single page, trying to recapture what had come to him complete.",
-   "He would shut himself in his room for days, weeping, pacing, breaking his pens, repeating and altering one measure a hundred times, only to return in the end to what he had written at first.",
-   "His creation was spontaneous, almost miraculous. He found it without searching, but fixing it on paper threw him into despair."],
-  hint:"A novelist describes her companion at work.",
-  about:"George Sand (novelist, Chopin’s partner): effortless inspiration followed by agonized revision; the Romantic image of the tortured genius."},
- {id:"liszt", name:"Liszt, the All-Conquering Pianist", who:["liszt"], what:["all conquering","conquering","pianist"],
-  passages:["When he finished, ladies hurled flowers and jewels onto the stage; some fainted, others fought over the gloves and handkerchief he left behind.",
-   "He tossed back his long hair and attacked the keys like a storm; strings snapped under his hands, and a second piano had to be brought out to finish the concert.",
-   "No performer has ever held such power over a crowd. He conquered an audience the way a general takes a city."],
-  hint:"Accounts of a superstar pianist’s concerts.",
-  about:"“Lisztomania”: the virtuoso as celebrity in the new public concert culture."},
- {id:"traviata", name:"Traviata Sources", who:["traviata"], what:["traviata"],
-  passages:["For Venice I am setting The Lady of the Camellias. Others might refuse the subject on moral grounds, but I take it gladly: it is a story of our own time.",
-   "Last night’s premiere was a fiasco. Is it my fault or the singers’? Time will be the judge.",
-   "The censors insist that the action be moved back a century and the costumes changed. They cannot stand to see a fallen woman of today on the stage."],
-  hint:"Letters and reports about an 1853 Venetian opera.",
-  about:"Verdi’s <i>La Traviata</i> (1853), after Dumas: a contemporary courtesan heroine, censorship, and a failed premiere."},
+ {id:"felix", name:"Felix Mendelssohn, Letter to Lea Mendelssohn", who:["felix","mendelssohn","felix mendelssohn"], what:["lea","letter","mother"],
+  keys:["1837","to his mother Lea","about sister Fanny","“no vocation for authorship”","“too much a wife”","won’t help her publish"],
+  ctx:"Felix Mendelssohn writes to their mother (1837) explaining why he won’t encourage his sister Fanny Hensel to publish her music.",
+  remember:"Brother says <b>no</b> to Fanny publishing: she’s a wife and mother first. Pair with Hensel’s Schwanenlied (her Op. 1, 1846, published without asking him).",
+  hint:"A famous composer writes home about his sister.",
+  passages:["Fanny, as I know her, has neither the wish nor the calling to be an author. She is too much a wife, as she should be, raising her son and running her house.",
+   "She thinks of neither the public nor the musical world, nor even of music, except once her first duties are done. Publishing would only intrude on that.",
+   "I cannot bring myself to approve of it, and I will not persuade her to do it. Forgive me."]},
  {id:"guiraud", name:"Debussy, Interview with Guiraud", who:["debussy"], what:["guiraud","interview"],
+  keys:["ca. 1889–90","talking with his old teacher","no rules","“pleasure is the law”","only half-said","against development"],
+  ctx:"Young Debussy talks with his former conservatory teacher Ernest Guiraud, rejecting textbook harmony and form.",
+  remember:"<b>Pleasure, not rules</b>: music should suggest, like Impressionism. Pair with “Des pas sur la neige.”",
+  hint:"A young French composer talks with his old conservatory teacher, ca. 1890.",
   passages:["Rules? I don’t need them. You only have to listen; pleasure is the only law.",
    "I dream of a poem that only half-says things, where the characters don’t argue but simply live and endure, and where music begins where words fall short.",
-   "Why must every theme be worked out and developed endlessly? Music should be free and suggestive, like light and shadow, not a harmony lesson."],
-  hint:"A young French composer talks with his old conservatory teacher, ca. 1890.",
-  about:"Debussy rejects conservatory rules of harmony and development in favor of freedom, suggestion and pleasure."},
+   "Why must every theme be worked out and developed endlessly? Music should be free and suggestive, like light and shadow, not a harmony lesson."]},
  {id:"busoni", name:"Schoenberg, Letter to Busoni", who:["schoenberg","schonberg"], what:["busoni","letter"],
+  keys:["1909","liberation from form","no logic or coherence","harmony isn’t “cement”","brief","the unconscious"],
+  ctx:"Schoenberg writes to pianist-composer Ferruccio Busoni (1909) about breaking free from traditional form and harmony.",
+  remember:"<b>Expressionism / atonality</b>: express the inner psyche, throw out structure. Pair with Pierrot Lunaire.",
+  hint:"A 1909 letter from a Viennese composer to a pianist-composer friend.",
   passages:["I strive for complete liberation from all forms, from every symbol of coherence and logic. Away with motivic working-out!",
    "Harmony must not be the cement or the bricks of a building. It should be expression and nothing else.",
-   "My music must be brief, two notes rather than an edifice, and it must express what lies in us beneath consciousness."],
-  hint:"A 1909 letter from a Viennese composer to a pianist-composer friend.",
-  about:"Schoenberg (1909): Expressionism; freeing music from form, logic and tonal harmony (atonality)."},
+   "My music must be brief, two notes rather than an edifice, and it must express what lies in us beneath consciousness."]},
  {id:"stravinsky", name:"Stravinsky, What I Wished to Express in The Rite of Spring", who:["stravinsky"], what:["what i wished","wished to express","rite of spring","express"],
+  keys:["1913","Paris journal","nature renewing itself","spring’s uprising","elders + chosen maiden","sacrifice dance"],
+  ctx:"Stravinsky explains the scenario and feeling behind his ballet, published around the 1913 premiere.",
+  remember:"<b>Spring’s violent rebirth + pagan sacrifice</b>. Pair with The Rite of Spring (ostinato, Ballet Russes).",
+  hint:"A composer explains his ballet in a Paris journal, 1913.",
   passages:["I wanted to express the sublime uprising of Nature renewing itself, the vast, obscure sensation all things feel when Nature renews its forms.",
    "In the prelude, before the curtain rises, the orchestra alone conveys the dread every sensitive soul feels before the powers of nature.",
-   "At the end the wise elders gather, and the chosen maiden dances until she falls dead, a sacrifice to spring."],
-  hint:"A composer explains his ballet in a Paris journal, 1913.",
-  about:"Stravinsky describes the pagan scenario and the elemental force of spring behind the ballet."},
- {id:"dubois", name:"DuBois, Of the Sorrow Songs", who:["dubois","du bois","w e b dubois"], what:["sorrow songs","sorrow"],
-  passages:["These songs are the music of an unhappy people, children of disappointment. They speak of death and suffering and an unspoken longing for a truer world.",
-   "Through all the sorrow of these songs runs a hope: a faith that someday, somewhere, people will be judged by their souls and not by their skins.",
-   "The slave songs are the one true American music and the greatest gift Black Americans have given this nation."],
-  hint:"From <i>The Souls of Black Folk</i>, 1903.",
-  about:"W.E.B. Du Bois: spirituals as America’s most important music, carrying sorrow and hope."},
- {id:"hurston", name:"Hurston, Spirituals and Neo-Spirituals", who:["hurston"], what:["spirituals","neo spirituals","neo-spirituals"],
-  passages:["There has never been a genuine presentation of the spirituals to the public. Glee clubs and concert singers put on their tuxedos and sing arrangements, but that is not the real thing.",
-   "Real spirituals are not solos or polished arrangements. They are made new every time a congregation sings them, with jagged harmonies and shifting keys.",
-   "These neo-spirituals are fine music, but they are the work of trained musicians, not the songs of the people."],
-  hint:"A folklorist and novelist on Black religious song, 1934.",
-  about:"Zora Neale Hurston: true spirituals are improvised and communal; concert arrangements are “neo-spirituals.”"},
+   "At the end the wise elders gather, and the chosen maiden dances until she falls dead, a sacrifice to spring."]},
  {id:"chavez", name:"Chávez, A Latin American Composer", who:["chavez"], what:["latin american composer","latin american"],
+  keys:["indigenous cultures","stop imitating Europe","national → universal","Mexico’s ancient music","opportunities & challenges"],
+  ctx:"Carlos Chávez on what it means to compose in Latin America and the role of indigenous musical traditions.",
+  remember:"<b>Build on indigenous roots, not Europe</b>. Pair with Sinfonía india.",
+  hint:"A Mexican composer-conductor on national music.",
   passages:["We must stop imitating Europe. The Latin American composer has to find his voice in the music of his own land and its indigenous roots.",
    "The music of Mexico’s ancient peoples is not a museum curiosity. It is a living foundation on which a new art can be built.",
-   "To become universal, a composer must first be truly national and speak with the accent of the American continent."],
-  hint:"A Mexican composer-conductor on national music.",
-  about:"Chávez: Latin American composers should build on indigenous traditions instead of copying Europe."},
+   "To become universal, a composer must first be truly national and speak with the accent of the American continent."]},
+ {id:"dubois", name:"DuBois, Of the Sorrow Songs", who:["dubois","du bois","w e b dubois"], what:["sorrow songs","sorrow"],
+  keys:["1903","The Souls of Black Folk","spirituals = “sorrow songs”","the one true American music","sorrow + hope","Fisk Jubilee Singers"],
+  ctx:"W.E.B. Du Bois’s final chapter of The Souls of Black Folk, on the spirituals as the message of the enslaved.",
+  remember:"Spirituals are <b>America’s greatest gift</b>, full of sorrow but also <b>hope</b>. Pair with Deep River.",
+  hint:"From <i>The Souls of Black Folk</i>, 1903.",
+  passages:["These songs are the music of an unhappy people, children of disappointment. They speak of death and suffering and an unspoken longing for a truer world.",
+   "Through all the sorrow of these songs runs a hope: a faith that someday, somewhere, people will be judged by their souls and not by their skins.",
+   "The slave songs are the one true American music and the greatest gift Black Americans have given this nation."]},
+ {id:"hurston", name:"Hurston, Spirituals and Neo-Spirituals", who:["hurston"], what:["spirituals","neo spirituals","neo-spirituals"],
+  keys:["1934","Zora Neale Hurston","glee clubs / concert arrangements","not authentic","jagged harmony","never sung the same twice"],
+  ctx:"Hurston argues that real spirituals are improvised and communal, unlike polished concert versions.",
+  remember:"<b>Authenticity</b>: concert arrangements (like Burleigh’s) are “neo-spirituals,” not the real thing. Contrast with Du Bois.",
+  hint:"A folklorist and novelist on Black religious song, 1934.",
+  passages:["There has never been a genuine presentation of the spirituals to the public. Glee clubs and concert singers put on their tuxedos and sing arrangements, but that is not the real thing.",
+   "Real spirituals are not solos or polished arrangements. They are made new every time a congregation sings them, with jagged harmonies and shifting keys.",
+   "These neo-spirituals are fine music, but they are the work of trained musicians, not the songs of the people."]},
  {id:"cage", name:"Cage, Credo", who:["cage"], what:["credo"],
+  keys:["1937","“The Future of Music”","noise is fascinating","electrical instruments","organize sound, not harmony","rhythm"],
+  ctx:"Cage’s early manifesto predicting a music that uses any sound, including noise, made possible by electronics.",
+  remember:"<b>All sound, even noise, is music</b>. Pair with prepared piano (Sonata V) and 4′33″.",
+  hint:"A 1937 manifesto about the future of music.",
   passages:["Most of what surrounds us is noise: a truck, the rain, radio static. When we stop ignoring it and actually listen, we find it fascinating.",
    "The use of noise to make music will keep growing until we have a music made with electrical instruments that can produce any and every sound.",
-   "Where composers once organized music through harmony, the composer of the future will organize sound itself, noise included, through rhythm."],
-  hint:"A 1937 manifesto about the future of music.",
-  about:"Cage: noise and all sound as musical material; predicts electronic music."},
+   "Where composers once organized music through harmony, the composer of the future will organize sound itself, noise included, through rhythm."]},
+ {id:"oliveros", name:"Oliveros, What Is Deep Listening", who:["oliveros"], what:["deep listening","what is deep listening","listening"],
+  keys:["Deep Listening","hearing ≠ listening","listen to everything, all the time","attention: focused vs. global","environment, body, your own thoughts","a practice"],
+  ctx:"Pauline Oliveros defines Deep Listening, her practice of paying full attention to all sound, outside and inside yourself.",
+  remember:"<b>Hearing is physical, listening is attention</b>. Pair with Bye Bye Butterfly and the Sonic Meditations.",
+  hint:"An electronic-music pioneer explains her listening practice.",
+  passages:["Hearing happens on its own; listening takes attention. Deep Listening means listening in every possible way to everything it is possible to hear, whatever you are doing.",
+   "Attention can narrow to a single sound or open out to take in the whole field of sound at once. The practice is learning to move between the two.",
+   "Listen to the room, to your own breathing and pulse, even to the sounds of your thoughts and memories. All of it belongs to what you hear."]},
  {id:"reich", name:"Minimalism (Reich, Music as a Gradual Process)", who:["minimalism","reich"], what:["minimalism","gradual process","music as a gradual process"],
+  keys:["1968","perceptible process","you can hear the process","swing pulled back and released","composer doesn’t control every sound"],
+  ctx:"Steve Reich’s essay defining music in which a slow, audible process unfolds by itself.",
+  remember:"<b>Process you can hear</b> = Minimalism. Pair with Tehillim.",
+  hint:"A 1968 essay by an American composer.",
   passages:["I am interested in perceptible processes. I want to be able to hear the process happening throughout the music.",
    "Performing and hearing a gradual musical process is like pulling back a swing, letting it go, and watching it slowly come to rest.",
-   "Once the process is set up and running, it plays itself out. The composer doesn’t control every sound."],
-  hint:"A 1968 essay by an American composer.",
-  about:"Reich: music as a slow, audible process (phasing); a founding statement of Minimalism."}
+   "Once the process is set up and running, it plays itself out. The composer doesn’t control every sound."]}
 ];
 const byId=Object.fromEntries(DOCS.map(d=>[d.id,d]));
 const $=s=>document.querySelector(s);
@@ -258,7 +272,7 @@ $("#checkBtn").onclick=()=>{
    <p class="src">You wrote: ${g.replace(/</g,"&lt;")}</p>
    ${ok===0.5?`<p>Half credit: include both the author and the title.</p>`:""}
    ${ok<1?`<div class="selfgrade"><button class="btn" data-ov="1">I actually had it right, count it</button></div>`:""}
-   <p class="src">About it: ${cur.d.about}</p>
+   <p class="src"><b>Keywords:</b> ${cur.d.keys.join(" · ")}</p><p class="src"><b>Remember:</b> ${cur.d.remember}</p>
    ${long?`<p>Did your answer cover the who/when, the main idea, and why it matters?</p><div class="selfgrade"><button class="btn" data-f="2">Yes, all of it</button><button class="btn" data-f="1">Partly</button><button class="btn" data-f="0">Missed it</button></div>`:""}
    <div class="row" style="margin-top:10px"><button class="btn primary" id="nextBtn">${qi+1<queue.length?"Next question →":"See results"}</button></div>`;
   cur.res={cur,guess:g,id:ok,ctx:null};
